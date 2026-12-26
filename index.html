@@ -9,7 +9,14 @@
 
 
 #spawnInfo{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);display:none;text-align:center;background:#14213cdd;border-radius:16px;padding:14px 24px;pointer-events:none}
-</style><style>#qualityBtn{position:fixed;left:16px;top:138px;z-index:4;border:1px solid #b1e8dd55;border-radius:10px;background:#172440e8;color:#a7fce7;padding:8px 12px;font:700 12px system-ui;cursor:pointer}#updateNotes{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:#101a3299;backdrop-filter:blur(5px)}#updateNotes .card{max-height:90vh;overflow:auto}#notesOpen{margin-top:9px}</style><style>#emoteBar.visible{max-width:55vw;flex-wrap:wrap;justify-content:center}#emoteChoices{grid-template-columns:repeat(3,1fr)}#lobbyRight{max-height:88vh}</style><style>#fpsMeter{position:fixed;left:16px;top:175px;z-index:4;border:1px solid #b1e8dd55;border-radius:10px;background:#172440e8;color:#a7fce7;padding:8px 12px;font:700 12px system-ui;cursor:pointer;font-variant-numeric:tabular-nums}</style></head><body><canvas id="view"></canvas><div id="ui"><div class="panel top"><div class="brand">NEON DROP 3D</div><div class="sub">SURVIVAL ARENA</div></div><div class="panel right"><div class="sub">RUNNERS</div><div id="count" style="font-size:24px;font-weight:900">—</div><div id="storm" style="color:#cfb2ff;font-weight:700"></div></div><div class="panel bottom"><div class="sub">SHIELD <span id="hp">100</span></div><div class="bar"><i id="meter"></i></div><div id="materials" style="color:#ffe69b;font-size:13px;font-weight:700"></div><div id="selected" style="color:#a2f8df;font-size:12px;margin-top:5px"></div></div><div class="slots" id="slots"></div><div class="cross"></div><div class="msg" id="msg"></div></div>
+</style><style>#qualityBtn{position:fixed;left:16px;top:138px;z-index:4;border:1px solid #b1e8dd55;border-radius:10px;background:#172440e8;color:#a7fce7;padding:8px 12px;font:700 12px system-ui;cursor:pointer}#updateNotes{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:#101a3299;backdrop-filter:blur(5px)}#updateNotes .card{max-height:90vh;overflow:auto}#notesOpen{margin-top:9px}</style><style>#emoteBar.visible{max-width:55vw;flex-wrap:wrap;justify-content:center}#emoteChoices{grid-template-columns:repeat(3,1fr)}#lobbyRight{max-height:88vh}</style><style>#fpsMeter{position:fixed;left:16px;top:175px;z-index:4;border:1px solid #b1e8dd55;border-radius:10px;background:#172440e8;color:#a7fce7;padding:8px 12px;font:700 12px system-ui;cursor:pointer;font-variant-numeric:tabular-nums}</style><style>
+#mpOnline{width:100%;margin-top:8px;background:#38517a;color:#dffcf4;border:1px solid #8df7db77}
+#mpPanel{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#101a32bb;backdrop-filter:blur(6px)}
+#mpPanel .card{width:min(460px,94vw)}#mpPanel h2{margin:8px 0;font-size:30px}#mpPanel input{width:100%;padding:11px;border-radius:9px;border:1px solid #87b7c9;background:#152440;color:white;font:inherit;margin:5px 0 9px}
+#mpPanel button{margin-top:7px}#mpPanel .secondary,#mpStatus button{background:#30496c;color:white;border:1px solid #87b7c966;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:700}
+#mpStatus{display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:8;gap:6px;align-items:center;background:#172440ed;border:1px solid #83eddd55;border-radius:12px;padding:7px;color:#a5f8dc;font-size:12px}
+#mpMessage{color:#ffdf95;min-height:1.3em;font-size:13px}#mpPanel .sub{color:#8df7db}
+</style></head><body><canvas id="view"></canvas><div id="ui"><div class="panel top"><div class="brand">NEON DROP 3D</div><div class="sub">SURVIVAL ARENA</div></div><div class="panel right"><div class="sub">RUNNERS</div><div id="count" style="font-size:24px;font-weight:900">—</div><div id="storm" style="color:#cfb2ff;font-weight:700"></div></div><div class="panel bottom"><div class="sub">SHIELD <span id="hp">100</span></div><div class="bar"><i id="meter"></i></div><div id="materials" style="color:#ffe69b;font-size:13px;font-weight:700"></div><div id="selected" style="color:#a2f8df;font-size:12px;margin-top:5px"></div></div><div class="slots" id="slots"></div><div class="cross"></div><div class="msg" id="msg"></div></div>
 <div class="overlay" id="menu"><div class="card"><div class="sub" style="color:#8df7db">ARCADE · THIRD PERSON</div><h1>NEON<br>DROP 3D</h1><p>Explore a bright 3D arena, collect materials, build cover and tag rivals as the storm closes.</p><div class="sub">CHOOSE YOUR SKIN</div><div class="skins" id="skins"></div><div class="help"><span><strong>WASD</strong> Move</span><span><strong>Mouse</strong> Look</span><span><strong>Click / F</strong> Energy tag</span><span><strong>Space</strong> Jump</span><span><strong>1–9</strong> Select tool</span><span><strong>E / B / M</strong> Build / mode / material</span></div><p style="font-size:12px"><strong>Xbox controller</strong> · Left stick move, right stick look, RT tag, A jump, X build, B build mode, Y material, LB/RB tools.</p><button class="btn" id="start">Drop in →</button><p style="font-size:11px;margin-bottom:0">Connect your controller and press A to start. Esc releases the mouse. Without capture, drag to look and tag.</p></div></div>
 <div id="spawnInfo"><strong>SKY SHUTTLE</strong><br>Dropping into the arena · Space to deploy</div>
 <style>
@@ -34,9 +41,16 @@
 
 </style>
 <div id="lobby">
-<section id="lobbyLeft" class="lobbyPanel"><div class="sub">NEON DROP 3D · LOBBY</div><h2>Ready up</h2><p>Survival arena · Solo</p><button class="primary" id="playLobby">Play match →</button><p style="font-size:12px">Skin locked. Xbox LB/RB changes skin, X changes back bling, Y previews a dance.</p><p id="winStatus" style="font-size:13px;color:#a5f8dc"></p><br><button id="notesOpen">Visual update notes</button></section>
+<section id="lobbyLeft" class="lobbyPanel"><div class="sub">NEON DROP 3D · LOBBY</div><h2>Ready up</h2><p>Survival arena · Solo or co-op</p><button class="primary" id="playLobby">Solo match →</button><button id="mpOnline">Multiplayer co-op</button><p style="font-size:12px">Skin locked. Xbox LB/RB changes skin, X changes back bling, Y previews a dance.</p><p id="winStatus" style="font-size:13px;color:#a5f8dc"></p><br><button id="notesOpen">Visual update notes</button></section>
 <section id="lobbyRight" class="lobbyPanel"><div class="sub">LOCKER</div><h3>Skins</h3><p id="lobbyHint" style="font-size:11px;color:#a5f8dc"></p><div id="skinChoices" class="choiceGrid"></div><h3>Back bling</h3><div id="packChoices" class="choiceGrid"></div><h3>Emotes</h3><div id="emoteChoices" class="choiceGrid"></div></section>
 </div>
+<div id="mpPanel"><section class="card" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
+<div class="sub">NEON DROP 3D · CO-OP</div><h2 id="mpTitle">Multiplayer</h2>
+<div id="mpHosted" style="display:none"><p>Create a room or join friends using their five-character code. Up to 8 runners share the arena.</p>
+<button class="btn" id="mpCreate">Create room</button><label for="mpCode" class="sub">ROOM CODE</label><input id="mpCode" maxlength="5" autocomplete="off" placeholder="ABCDE" style="text-transform:uppercase"><button class="btn" id="mpJoin">Join room</button></div>
+<div id="mpRemote"><p>Online co-op needs a running Neon Drop room server. Open its address to create or join a room.</p><label for="mpAddress" class="sub">SERVER ADDRESS</label><input id="mpAddress" placeholder="https://your-server.example"><button class="btn" id="mpGo">Open server</button><p style="font-size:12px">The project includes a server you can run locally or host online.</p></div>
+<div id="mpMessage" role="status"></div><button class="secondary" id="mpClose">Back to lobby</button>
+</section></div><div id="mpStatus"><strong id="mpRoomLabel">Room</strong><button id="mpCopy">Copy code</button><button id="mpLeave">Leave</button></div>
 <div id="emoteBar"><button data-emote="0">Wave · Z</button><button data-emote="1">Spin · X</button><button data-emote="2">Dance · V</button></div>
 <style>#extraHUD{position:fixed;top:94px;left:16px;background:#15213cdd;border-radius:10px;padding:8px 12px;color:#a7fce7;font-size:12px;pointer-events:none}</style><div id="extraHUD"></div><button id="qualityBtn" title="Toggle graphics quality (G)">Graphics · High</button><button id="fpsMeter" title="Toggle FPS display (F3)">FPS</button><div id="updateNotes"><div class="card"><div class="sub">NEON DROP 3D · VISUAL UPDATE</div><h2>World detail update</h2><p>Procedural terrain, moving foliage, textured surfaces, atmospheric clouds, distant mountains, water and two landmarks.</p><p>Characters now use joint-based leg posing, blinking eyes, layered hair and detailed shoes. Buildings have roofs, windows and doors.</p><p>Press G to switch between High and Low graphics. Press F3 for the FPS counter. Click the FPS button to toggle adaptive resolution.</p><button class="btn" id="notesClose">Back to lobby</button></div></div><script>
 const canvas=document.querySelector('#view'),gl=canvas.getContext('webgl',{antialias:true});
@@ -116,9 +130,9 @@ let x=b.x+Math.sin(b.a)*2.4*dt,z=b.z+Math.cos(b.a)*2.4*dt;if(!collide(x,z)){b.x=
 bots=bots.filter(b=>b.h>0);for(let q of fx)q.life-=dt;fx=fx.filter(q=>q.life>0);if(p.h<=0||!bots.length)finish(!bots.length)}
 function oldFinish(win){state='end';document.exitPointerLock();let menu=document.querySelector('#menu');menu.style.display='grid';menu.innerHTML='<div class="card"><div class="sub">ROUND COMPLETE</div><h1 style="font-size:48px">'+(win?'Victory!':'Round over')+'</h1><p>Tags '+p.score+' · Survived '+Math.floor(time)+' seconds</p><button class="btn" id="replay">Play again →</button><button class="btn" style="margin-top:8px" id="change">Choose skin</button></div>';document.querySelector('#replay').onclick=()=>{init();capture()};document.querySelector('#change').onclick=()=>location.reload()}
 
-function avatar(x,y,z,col,a,me=false,preview=false){
-let idx=skins.indexOf(col),cr=me?crouchAmt:0,step=me&&moving?Math.sin(walk):!me&&!preview?Math.sin(time*4+x)*.35:0;
-let e=me&&emoteUntil>performance.now()?emote:-1,et=performance.now()/1000;
+function avatar(x,y,z,col,a,me=false,preview=false,remote=null){
+let idx=skins.indexOf(col),cr=remote?remote.crouch:me?crouchAmt:0,step=remote?(remote.moving?Math.sin(time*11+x):0):me&&moving?Math.sin(walk):!me&&!preview?Math.sin(time*4+x)*.35:0;
+let e=remote?remote.emote:me&&emoteUntil>performance.now()?emote:-1,et=performance.now()/1000;
 if(e===1||e===7)a+=et*(e===7?6:4);if(e===5||e===7||e===8)step=Math.sin(et*(e===8?12:8))*.85;
 let R=[-Math.cos(a),Math.sin(a)],F=[Math.sin(a),Math.cos(a)],h=1-cr*.29,bodyWidth=[1,.97,1.04,1.07,.96,1,1.03,.98,1.06,.97,1.04][idx]||1,headTurn=me&&state==='play'?clampN(pitch*.12+Math.sin(et*1.3)*.035,-.16,.16):Math.sin(et*.8+x)*.055;
 function P(r,v,f){if(v<1.55)r*=bodyWidth;if(v>1.58){let u=f-leanHead(),co=Math.cos(headTurn),si=Math.sin(headTurn),rr=r*co+u*si;f=leanHead()+u*co-r*si;r=rr}let angle=e===11?Math.sin(et*3)*.28+.55:e===9?-.10:0;if(v>.84&&angle){let u=v-.84;f+=Math.sin(angle)*u;v=.84+Math.cos(angle)*u}return [x+R[0]*r+F[0]*f,y+v*h,z+R[1]*r+F[1]*f]}
@@ -163,7 +177,7 @@ let pack=P(0,1.18,lean-.27);
 if(backbling===0){cube(pack,.53,.59,.25,'dark');cube(P(0,1.22,lean-.42),.34,.35,.12,'metal')}
 if(backbling===1){sphere(pack,.55,.60,.37,'crystal');for(let i=0;i<3;i++)sphere(P((i-1)*.20,1.42,lean-.41),.13,.29,.13,'gold')}
 if(backbling===2){cube(pack,.49,.44,.24,'dark');for(let i=0;i<8;i++){let a=i*Math.PI/4;sphere(P(Math.cos(a)*.39,1.25+Math.sin(a)*.39,lean-.38),.13,.13,.13,'metal')}}
-if(e>=3&&me)drawEmoteFX(x,y,z,e,et);
+if(e>=3&&(me||remote))drawEmoteFX(x,y,z,e,et);
 if(me&&e<0&&!preview){let q=P(.53,1.28+buildAnim*.5,.65-recoil*.7);toolModel(q[0],q[1],q[2],a,tool)}
 }
 function toolModel(x,y,z,a,id){
@@ -195,10 +209,10 @@ for(let i=0;i<6;i++)for(let side of [-1,1])B(x-3.4+i*1.35,y+.4,side*1.62,1.08,1,
 for(let side of [-1,1]){S(x-2,y-1.2,side*1.4,1.2,1.2,1.2,'dark');S(x+2.5,y-1.2,side*1.4,1.2,1.2,1.2,'dark')}
 S(x,y+2.5,0,5,2.1,2.1,'crystal');
 }else{
-for(let b of bots)if(distance(b,p)<65)avatar(b.x,0,b.z,b.col,b.a);avatar(p.x,p.y,p.z,skins[skin],yaw,true)}
+for(let b of bots)if(distance(b,p)<65)avatar(b.x,0,b.z,b.col,b.a);drawNetworkPeers();avatar(p.x,p.y,p.z,skins[skin],yaw,true)}
 for(let q of fx)for(let j=0;j<6;j++){let v=j*.7;S(q.x+q.dx*v,q.y+q.dy*v,q.z+q.dz*v,.22,.22,.22,q.col||[.43,1,.84])}
 for(let i=0;i<100;i++){let a=i*Math.PI*2/100,x=Math.sin(a)*zone,z=Math.cos(a)*zone;if(Math.hypot(x-p.x,z-p.z)<65){B(x,.12,z,zone*.064,.18,.35,'crystal',a);if(i%2===0)S(x,2,z,.18,4,.18,'crystal')}}
-if(hudRefresh){document.querySelector('#count').textContent=(bots.length+1)+' alive';document.querySelector('#storm').textContent=time<20?'Storm in '+Math.ceil(20-time)+'s':'Storm closing';document.querySelector('#hp').textContent=Math.ceil(Math.max(0,p.h));document.querySelector('#meter').style.width=Math.max(0,p.h)+'%';document.querySelector('#materials').textContent=mats.map((m,i)=>(i===mat?'▸ ':'')+m+' '+p.bag[i]).join(' · ');document.querySelector('#selected').textContent='Shift Sprint · Q Dash · H Heal · C Crouch · '+tools[tool].name;document.querySelector('#msg').textContent=msgtime>0?msg:'';}flushBatch();let slotKey=tool+'|'+Array.from(owned).join(',');if(slotKey!==lastSlotKey){lastSlotKey=slotKey;document.querySelector('#slots').innerHTML=tools.map((v,i)=>owned.has(i)?'<div class="slot '+(i===tool?'active':'')+'">'+(i+1)+' · '+v.name+'</div>':'').join('')}
+if(hudRefresh){document.querySelector('#count').textContent=(bots.length+1+(net?remotePeers.size:0))+' alive';document.querySelector('#storm').textContent=time<20?'Storm in '+Math.ceil(20-time)+'s':'Storm closing';document.querySelector('#hp').textContent=Math.ceil(Math.max(0,p.h));document.querySelector('#meter').style.width=Math.max(0,p.h)+'%';document.querySelector('#materials').textContent=mats.map((m,i)=>(i===mat?'▸ ':'')+m+' '+p.bag[i]).join(' · ');document.querySelector('#selected').textContent='Shift Sprint · Q Dash · H Heal · C Crouch · '+tools[tool].name;document.querySelector('#msg').textContent=msgtime>0?msg:'';}flushBatch();let slotKey=tool+'|'+Array.from(owned).join(',');if(slotKey!==lastSlotKey){lastSlotKey=slotKey;document.querySelector('#slots').innerHTML=tools.map((v,i)=>owned.has(i)?'<div class="slot '+(i===tool?'active':'')+'">'+(i+1)+' · '+v.name+'</div>':'').join('')}
 }
 
 
@@ -599,6 +613,134 @@ b.textContent=(fpsValue?fpsValue+' FPS':'FPS')+' · '+Math.round(renderScale*100
 b.style.visibility=showFPS?'visible':'hidden';b.title='Click to toggle adaptive resolution. F3 toggles the counter. Target up to 144 FPS.';
 }
 
+// Cooperative play runs on the included room server. Solo play remains available.
+let net=null, mpReady=false, mpPanelOpen=false, remotePeers=new Map();
+const mpPanel=document.querySelector('#mpPanel'), mpStatus=document.querySelector('#mpStatus');
+const mpMessage=document.querySelector('#mpMessage'), mpCode=document.querySelector('#mpCode');
+const mpOnline=document.querySelector('#mpOnline'), mpHosted=document.querySelector('#mpHosted');
+function mpPanelMessage(s){mpMessage.textContent=s;}
+function openMP(){mpPanelOpen=true;mpPanel.style.display='grid';mpPanelMessage('');}
+function closeMP(){mpPanelOpen=false;mpPanel.style.display='none';}
+mpOnline.onclick=openMP;
+document.querySelector('#mpClose').onclick=closeMP;
+mpPanel.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')closeMP();});
+mpPanel.addEventListener('keyup',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(net&&e.key.toLowerCase()==='r'){e.stopImmediatePropagation();note('Use Leave to return to the lobby');}},true);
+document.querySelector('#mpGo').onclick=()=>{
+  try{let u=new URL(document.querySelector('#mpAddress').value.trim());
+    if(!['http:','https:'].includes(u.protocol))throw Error();location.href=u.origin+'/';
+  }catch{mpPanelMessage('Enter the full address of a Neon Drop server.');}
+};
+async function mpPost(route,data){
+  const r=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const j=await r.json();if(!r.ok)throw Error(j.error||'Could not connect');return j;
+}
+function seedWorld(){
+  return {bots:bots.map(b=>({x:b.x,z:b.z,a:b.a,col:Math.max(0,skins.indexOf(b.col))})),
+    pickups:pickups.map(o=>({x:o.x,z:o.z,m:o.m})),chests:chests.map(o=>({x:o.x,z:o.z,loot:o.loot})),
+    obstacles:[...props.map(o=>({x:o.x,z:o.z,r:(o.kind===0?1:1.6)*o.scale})),{x:0,z:-63,r:4.8},{x:62,z:0,r:2.8}],boss:boss&&{x:boss.x,z:boss.z}};
+}
+let mpBusy=false;
+async function enterMP(create){
+  if(mpBusy||!mpReady)return;mpBusy=true;mpPanelMessage('Connecting…');
+  try{
+    let data={look:{skin,pack:backbling}};
+    if(create)data.world=seedWorld();else data.room=mpCode.value.trim().toUpperCase();
+    if(!create&&!/^[A-F0-9]{5}$/.test(data.room))throw Error('Enter the five-character room code.');
+    const result=await mpPost(create?'create':'join',data);
+    closeMP();playLobby(false);deploy();
+    net={room:result.room,id:result.id,number:result.number,actions:[],lastSend:0,sending:false,cursor:0,stream:null,lastReceived:Date.now()};
+    p.y=32;p.vy=0;applyMP(result.snapshot,true);
+    net.stream=new EventSource('/api/events?room='+encodeURIComponent(net.room)+'&id='+encodeURIComponent(net.id));
+    net.stream.onmessage=e=>{if(!net)return;try{applyMP(JSON.parse(e.data));net.lastReceived=Date.now();}catch{}};
+    mpStatus.style.display='flex';document.querySelector('#mpRoomLabel').textContent='Room '+net.room;
+    note('Co-op room '+net.room);
+  }catch(e){mpPanelMessage(e.message||'Could not connect.');}finally{mpBusy=false;}
+}
+document.querySelector('#mpCreate').onclick=()=>enterMP(true);
+document.querySelector('#mpJoin').onclick=()=>enterMP(false);
+function queueMP(a){if(net&&net.actions.length<20)net.actions.push(a);}
+function stopMP(){
+  if(!net)return;const old=net;net=null;remotePeers.clear();old.stream?.close();mpStatus.style.display='none';
+  const payload=JSON.stringify({room:old.room,id:old.id});
+  try{fetch('/api/leave',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(()=>{});}catch{}
+}
+document.querySelector('#mpLeave').onclick=()=>{stopMP();goLobby();};
+document.querySelector('#mpCopy').onclick=async()=>{
+  if(!net)return;try{await navigator.clipboard.writeText(net.room);note('Room code copied');}catch{note('Room code: '+net.room);}
+};
+addEventListener('pagehide',()=>{if(net)try{navigator.sendBeacon('/api/leave',JSON.stringify({room:net.room,id:net.id}));}catch{}});
+function applyMP(s,initial=false){
+  if(!net||!s||!s.world)return;
+  const me=s.players.find(q=>q.number===net.number);if(!me)return;
+  if(initial){p.x=me.x;p.z=me.z;p.y=32;p.vy=0;}
+  p.h=me.h;p.bag=me.bag.slice();p.score=me.score;heals=me.heals;healTime=me.healTime;owned=new Set(me.owned);
+  if(owned.has(8)&&!goldenUnlocked()){unlockGolden();note('Golden boss defeated');}
+  time=s.time;zone=s.zone;
+  bots=s.world.bots.map(b=>({...b,col:skins[b.col]||skins[0]}));
+  pickups=s.world.pickups;chests=s.world.chests;builds=s.world.builds;
+  boss=s.world.boss?{...s.world.boss,col:skins[8]}:null;
+  const seen=new Set();
+  for(const q of s.players){if(q.number===net.number||!q.alive)continue;seen.add(q.number);
+    const prev=remotePeers.get(q.number);remotePeers.set(q.number,{...q,rx:prev?.rx??q.x,rz:prev?.rz??q.z,ry:prev?.ry??q.y,ra:prev?.ra??q.a});}
+  for(const id of remotePeers.keys())if(!seen.has(id))remotePeers.delete(id);
+  for(const e of s.world.events){if(e.id<=net.cursor)continue;net.cursor=e.id;
+    if(e.type==='tag'&&e.from!==net.number){let c=Math.cos(e.pitch);fx.push({x:e.x+Math.sin(e.yaw)*1.5,y:e.y,z:e.z+Math.cos(e.yaw)*1.5,dx:Math.sin(e.yaw)*c,dy:Math.sin(e.pitch),dz:Math.cos(e.yaw)*c,life:.25,col:e.tool===8?'gold':'crystal'});}}
+  document.querySelector('#mpRoomLabel').textContent='Room '+net.room+' · '+s.players.filter(q=>q.alive).length+' alive';
+  if(!me.alive||s.ended){let won=me.alive&&s.ended;stopMP();if(state==='play'||state==='drop')finish(won);}
+}
+function sendMP(now){
+  if(!net||net.sending||now-net.lastSend<90)return;
+  const session=net;session.lastSend=now;session.sending=true;
+  const actions=session.actions.splice(0,20);
+  mpPost('input',{room:session.room,id:session.id,pose:{x:p.x,z:p.z,y:p.y,a:yaw,skin,pack:backbling,crouch:crouchAmt,moving,emote:emoteUntil>performance.now()?emote:-1},actions})
+    .catch(()=>{if(net===session&&Date.now()-session.lastReceived>8000){stopMP();goLobby();openMP();mpPanelMessage('Connection lost. Create or join a room again.');}})
+    .finally(()=>session.sending=false);
+}
+const soloStep=step;
+step=function(dt){
+  if(!net){soloStep(dt);return;}
+  crouchAmt+=((keys.c||keys.control||padCrouch||slide>0?1:0)-crouchAmt)*Math.min(1,dt*12);
+  cool-=dt;msgtime-=dt;slide=Math.max(0,slide-dt);dashCd=Math.max(0,dashCd-dt);
+  let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-padMove.y;
+  let s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+padMove.x;
+  let len=Math.max(1,Math.hypot(f,s)),sprint=!!(keys.shift||padSprint)&&stamina>1&&f>0;
+  stamina=clampN(stamina+(sprint?-24:16)*dt,0,100);
+  let speed=7*(1-.55*crouchAmt)*(slide>0?2.4:sprint?1.65:1);
+  let dx=(Math.sin(yaw)*f-Math.cos(yaw)*s)*speed*dt/len,dz=(Math.cos(yaw)*f+Math.sin(yaw)*s)*speed*dt/len;
+  moving=!!(f||s);if(moving)walk+=dt*(sprint?17:11);
+  recoil=Math.max(0,recoil-dt);buildAnim=Math.max(0,buildAnim-dt);
+  let nx=clampN(p.x+dx,-92,92),nz=clampN(p.z+dz,-92,92);
+  if(!collide(nx,p.z))p.x=nx;if(!collide(p.x,nz))p.z=nz;
+  p.vy-=15*dt;p.y=Math.max(0,p.y+p.vy*dt);if(!p.y){p.vy=0;jumps=0;}
+  for(let h of houses){let near=Math.hypot(p.x-h.x,p.z-h.z)<6.2;h.door=clampN(h.door+(near?1:-1)*dt*2.8,0,1);}
+  if((trigger||keys.f||padFire)&&!buildMode&&cool<=0){
+    const w=tools[tool];cool=w.delay;recoil=.22;queueMP({type:'tag',tool,yaw,pitch});
+    fx.push({x:p.x+Math.sin(yaw)*1.5,y:p.y+1.4,z:p.z+Math.cos(yaw)*1.5,dx:Math.sin(yaw)*Math.cos(pitch),dy:Math.sin(pitch),dz:Math.cos(yaw)*Math.cos(pitch),life:.25,col:tool===8?'gold':'crystal'});
+  }
+  for(let q of fx)q.life-=dt;fx=fx.filter(q=>q.life>0);
+  sendMP(performance.now());
+};
+const soloBuild=build,soloHeal=useHeal;
+build=function(){if(!net){soloBuild();return;}if(state!=='play')return;if(p.bag[mat]<2){note('Need 2 '+mats[mat]);return;}queueMP({type:'build',m:mat});buildAnim=.4;};
+useHeal=function(){if(!net){soloHeal();return;}if(state!=='play')return;if(!heals||p.h>=100||healTime>0){note('No heal needed or available');return;}queueMP({type:'heal'});note('Healing');};
+function drawNetworkPeers(){
+  if(!net)return;
+  for(const q of remotePeers.values()){
+    q.rx+=(q.x-q.rx)*.23;q.rz+=(q.z-q.rz)*.23;q.ry+=(q.y-q.ry)*.23;
+    q.ra+=Math.atan2(Math.sin(q.a-q.ra),Math.cos(q.a-q.ra))*.23;
+    if(Math.hypot(q.rx-p.x,q.rz-p.z)>65)continue;
+    const saved=backbling;backbling=q.pack;avatar(q.rx,q.ry,q.rz,skins[q.skin]||skins[0],q.ra,false,false,q);backbling=saved;
+    B(q.rx,q.ry+2.55,q.rz,.48,.12,.48,'crystal');
+  }
+}
+async function initMP(){
+  if(location.protocol==='file:'||location.hostname.endsWith('github.io'))return;
+  try{const r=await fetch('/api/status');const j=await r.json();if(r.ok&&j.ok){mpReady=true;mpHosted.style.display='block';document.querySelector('#mpRemote').style.display='none';}}catch{}
+}
+initMP();
+
+const originalPollPad=pollPad;pollPad=function(dt){if(!mpPanelOpen)originalPollPad(dt);};
 initBodyMeshes();initPerformance();
 initGraphicsUI();setupWinUI();
 goLobby();tickLobby();
